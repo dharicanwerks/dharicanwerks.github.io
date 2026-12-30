@@ -175,7 +175,7 @@
     </div>
     <div class="stats">
       <div class="stat reveal"><b>5+</b><span>Years of experience</span></div>
-      <div class="stat reveal"><b>7</b><span>Projects, 1 live demo</span></div>
+      <div class="stat reveal"><b>8</b><span>Projects, 2 live demos</span></div>
       <div class="stat reveal"><b>Node + Go</b><span>Backend languages</span></div>
       <div class="stat reveal"><b>Web + Mobile</b><span>Angular, Svelte, React, Ionic</span></div>
     </div>
@@ -272,6 +272,30 @@
       <button data-f="mobile">Mobile</button>
     </div>
     <div class="grid">
+      <article class="proj featured reveal" data-t="angular go">
+        <span class="ribbon">Live project</span>
+        <div class="cols">
+          <div>
+            <div class="type">Full stack · Sales CRM</div>
+            <h3>LeadDesk</h3>
+            <p>A sales CRM for a small team: leads and contacts, a drag-and-drop deal pipeline, follow-up tasks and a team performance dashboard, with Admin and Sales rep roles.</p>
+            <div class="tags"><span class="tag">Angular 21</span><span class="tag">Signals</span><span class="tag">Go</span><span class="tag">chi</span><span class="tag">pgx</span><span class="tag">PostgreSQL</span><span class="tag">JWT</span><span class="tag">REST API</span></div>
+            <div class="links-row">
+              <a class="btn primary" href="https://dharicanwerks.github.io/leaddesk/" target="_blank" rel="noopener">▶ Live demo</a>
+              <a class="btn ghost" href="https://github.com/dharicanwerks/leaddesk" target="_blank" rel="noopener">&lt;/&gt; Code</a>
+            </div>
+            <p class="note">Click Admin or Sales rep on the login page. The free server may take up to a minute to wake up.</p>
+          </div>
+          <ul>
+            <li>Go REST API with chi and pgx: middleware for auth, rate limiting and security headers, plus graceful shutdown</li>
+            <li>Pipeline board with drag and drop; versioned updates with row locks mean two people editing the same deal never overwrite each other</li>
+            <li>Every stage change stored in a history table inside the same transaction, which powers each contact's timeline</li>
+            <li>CSV lead import validated row by row and saved in one transaction, skipping duplicate emails</li>
+            <li>Sales reps see only their own data, enforced in SQL; dashboard queries run in parallel with errgroup</li>
+            <li>Hosted on GitHub Pages, Render and Neon</li>
+          </ul>
+        </div>
+      </article>
       <article class="proj featured reveal" data-t="angular node">
         <span class="ribbon">Live project</span>
         <div class="cols">
