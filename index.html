@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dharic Anwer K S · Full-Stack Developer (Angular · Node.js · Go)</title>
+<meta name="description" content="Dharic Anwer K S — Full-stack web developer with 5 years of experience in Angular, Node.js, Golang and PostgreSQL. Open to roles in Chennai, Coimbatore, Bengaluru, Madurai and remote.">
+<meta property="og:title" content="Dharic Anwer K S · Full-Stack Developer">
+<meta property="og:description" content="5 years building secure, cloud-based web apps with Angular, Node.js, Golang and PostgreSQL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#11172b; --card:#151c33; --line:#242d4a;
+    --text:#e7eaf3; --muted:#9aa3bd; --accent:#4f8cff; --accent2:#22c3a6; --warn:#f5b041;
+    --radius:14px; --max:1100px;
+  }
+  [data-theme="light"]{
+    --bg:#f6f7fb; --bg2:#ffffff; --card:#ffffff; --line:#e3e6ef;
+    --text:#151a2d; --muted:#5b6480; --accent:#2f6fec; --accent2:#0f9f86; --warn:#c77d00;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;transition:background .3s,color .3s}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  .mono{font-family:"JetBrains Mono",monospace}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
+  .logo span{color:var(--accent)}
+  .links{display:flex;gap:26px;align-items:center}
+  .links a{color:var(--muted);font-size:.93rem;font-weight:500;transition:color .2s}
+  .links a:hover{color:var(--text)}
+  .theme{background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;width:38px;height:38px;cursor:pointer;font-size:1rem}
+  .burger{display:none;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer}
+
+  /* hero */
+  .hero{padding:96px 0 80px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-40% -20% auto auto;width:620px;height:620px;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 28%,transparent),transparent 65%);pointer-events:none}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;font-size:.85rem;color:var(--muted);background:var(--bg2)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent2) 25%,transparent)}
+  h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.1;letter-spacing:-.035em;margin:22px 0 14px;font-weight:800}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:1.15rem;color:var(--muted);max-width:640px}
+  .typed{color:var(--text);font-weight:600}
+  .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:600;font-size:.95rem;transition:transform .15s,box-shadow .2s,background .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:var(--accent);color:#fff;box-shadow:0 8px 24px -8px var(--accent)}
+  .btn.ghost{border:1px solid var(--line);background:var(--bg2)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .stat b{display:block;font-size:1.9rem;letter-spacing:-.03em}
+  .stat span{color:var(--muted);font-size:.88rem}
+
+  /* sections */
+  section{padding:80px 0}
+  .alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .kicker{color:var(--accent);font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+  h2{font-size:clamp(1.8rem,3.5vw,2.4rem);letter-spacing:-.03em;margin:8px 0 34px;line-height:1.2}
+  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+  .about p{color:var(--muted);margin-bottom:14px}
+  .about p strong{color:var(--text)}
+  .facts{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .facts li{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+  .facts li:last-child{border:none}
+  .facts li span:first-child{color:var(--muted)}
+  .facts li span:last-child{text-align:right;font-weight:500}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .sk{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .sk h3{font-size:1rem;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .bar{margin-bottom:14px}
+  .bar .row{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:6px}
+  .bar .row span:last-child{color:var(--muted)}
+  .track{height:7px;background:var(--line);border-radius:99px;overflow:hidden}
+  .fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:.8rem;padding:5px 11px;border-radius:8px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--text);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}
+
+  /* experience */
+  .job{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;position:relative}
+  .job-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .job h3{font-size:1.3rem}
+  .job .co{color:var(--accent);font-weight:600}
+  .when{color:var(--muted);font-size:.9rem}
+  .job ul{padding-left:20px;color:var(--muted)}
+  .job li{margin-bottom:8px}
+
+  /* projects */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin:-14px 0 26px}
+  .filters button{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:8px 16px;border-radius:99px;cursor:pointer;font:500 .88rem Inter,sans-serif;transition:all .2s}
+  .filters button.on,.filters button:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+  .proj{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;transition:transform .2s,border-color .2s,box-shadow .2s}
+  .proj:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 16px 40px -20px var(--accent)}
+  .proj .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;background:color-mix(in srgb,var(--accent) 15%,transparent);margin-bottom:16px}
+  .proj h3{font-size:1.15rem;margin-bottom:6px}
+  .proj .type{font-size:.8rem;color:var(--accent2);font-weight:600;margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em}
+  .proj p{color:var(--muted);font-size:.93rem;margin-bottom:14px}
+  .proj ul{padding-left:18px;color:var(--muted);font-size:.88rem;margin-bottom:18px}
+  .proj li{margin-bottom:5px}
+  .proj .tags{margin-top:auto}
+  .proj.hide{display:none}
+
+  /* education */
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .edu .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .edu h3{font-size:1.1rem;margin-bottom:4px}
+  .edu p{color:var(--muted);font-size:.93rem}
+
+  /* contact */
+  .contact{text-align:center}
+  .contact .lead{margin:0 auto 34px}
+  .cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1040px;margin:0 auto}
+  .cc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:border-color .2s,transform .2s;display:block}
+  .cc:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .cc .ic{font-size:1.5rem;margin-bottom:8px}
+  .cc b{display:block;margin-bottom:4px}
+  .cc span{color:var(--muted);font-size:.88rem;word-break:break-all}
+  footer{padding:30px 0;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:860px){
+    .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg2);padding:20px;border-bottom:1px solid var(--line)}
+    .links.open{display:flex}
+    .burger{display:block}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .about,.skills,.edu,.cgrid{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">Dharic<span>.</span></a>
+    <div class="links" id="links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <button class="theme" id="theme" aria-label="Toggle light/dark theme">☀️</button>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="badge"><span class="dot"></span> Open to work · Immediate joiner</div>
+    <h1>Hi, I'm Dharic Anwer.<br><span class="grad">Full-Stack Developer.</span></h1>
+    <p class="lead">I build secure, cloud-based web applications with <span class="typed" id="typed">Angular</span> — from pixel-perfect UIs to REST APIs and well-structured databases.</p>
+    <div class="cta">
+      <a class="btn primary" href="Dharic_Anwer_Resume.pdf" download>⬇ Download Resume</a>
+      <a class="btn ghost" href="#projects">View Projects →</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/dharicanwerks" target="_blank" rel="noopener">in LinkedIn</a>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><b>5+</b><span>Years of experience</span></div>
+      <div class="stat reveal"><b>6</b><span>Production projects</span></div>
+      <div class="stat reveal"><b>Node + Go</b><span>Backend languages</span></div>
+      <div class="stat reveal"><b>Web + Mobile</b><span>Angular, Svelte, React, Ionic</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about" class="alt">
+  <div class="wrap about">
+    <div class="reveal">
+      <div class="kicker">About me</div>
+      <h2>Building reliable products end to end</h2>
+      <p>I'm a full-stack web developer with <strong>5 years of experience</strong> at iSquare Business Solution, Madurai, where I worked across the whole stack — designing Angular front ends, writing REST APIs in <strong>Node.js and Golang</strong>, and modelling data in <strong>PostgreSQL</strong>.</p>
+      <p>Much of my work has focused on <strong>security and reliability</strong>: JWT authentication, OTP flows, rate limiting, and input validation to prevent script injection. I've shipped products for identity automation, education, manufacturing, retail and real estate.</p>
+      <p>I enjoy turning Figma designs into responsive, maintainable interfaces and working in Agile teams with Jira, Git and Jenkins.</p>
+    </div>
+    <ul class="facts reveal">
+      <li><span>Role</span><span>Full-Stack Developer</span></li>
+      <li><span>Experience</span><span>5 years</span></li>
+      <li><span>Core stack</span><span>Angular · Node.js · Go · PostgreSQL</span></li>
+      <li><span>Based in</span><span>Tenkasi, Tamil Nadu</span></li>
+      <li><span>Open to</span><span>Chennai · Coimbatore · Bengaluru · Madurai · Remote</span></li>
+      <li><span>Availability</span><span>Immediate</span></li>
+      <li><span>Languages</span><span>English, Tamil</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="kicker">Skills</div>
+    <h2>What I work with</h2>
+    <div class="skills">
+      <div class="sk reveal">
+        <h3>⚡ Core experience</h3>
+        <div class="bar"><div class="row"><span>Angular · TypeScript</span><span>5 yrs</span></div><div class="track"><div class="fill" data-w="100"></div></div></div>
+        <div class="bar"><div class="row"><span>PostgreSQL</span><span>5 yrs</span></div><div class="track"><div class="fill" data-w="100"></div></div></div>
+        <div class="bar"><div class="row"><span>Node.js · Express</span><span>3 yrs</span></div><div class="track"><div class="fill" data-w="60"></div></div></div>
+        <div class="bar"><div class="row"><span>Golang</span><span>2.5 yrs</span></div><div class="track"><div class="fill" data-w="50"></div></div></div>
+      </div>
+      <div class="sk reveal">
+        <h3>🎨 Frontend</h3>
+        <div class="tags">
+          <span class="tag">Angular 13+</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">SCSS / SASS</span><span class="tag">Nebular</span><span class="tag">Tailwind CSS</span><span class="tag">Svelte</span><span class="tag">React</span><span class="tag">Ionic 5 / Capacitor</span><span class="tag">Figma to UI</span>
+        </div>
+      </div>
+      <div class="sk reveal">
+        <h3>🛠 Backend & Data</h3>
+        <div class="tags">
+          <span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">Golang</span><span class="tag">REST APIs</span><span class="tag">Swagger / OpenAPI</span><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">Sequelize</span><span class="tag">TypeORM</span><span class="tag">JOI validation</span><span class="tag">Payment gateways</span>
+        </div>
+      </div>
+      <div class="sk reveal">
+        <h3>🔐 Security, QA & Delivery</h3>
+        <div class="tags">
+          <span class="tag">JWT auth</span><span class="tag">OTP verification</span><span class="tag">Rate limiting</span><span class="tag">Script-injection prevention</span><span class="tag">TestRail</span><span class="tag">Git</span><span class="tag">Jenkins CI/CD</span><span class="tag">Jira</span><span class="tag">Agile</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="alt">
+  <div class="wrap">
+    <div class="kicker">Experience</div>
+    <h2>Where I've worked</h2>
+    <div class="job reveal">
+      <div class="job-head">
+        <div>
+          <h3>Full-Stack Developer</h3>
+          <div class="co">iSquare Business Solution Pvt. Ltd · Madurai</div>
+        </div>
+        <div class="when mono">Jan 2020 – Feb 2025 · 5 yrs</div>
+      </div>
+      <ul>
+        <li>Architected Angular front ends and built REST APIs in Golang and Node.js for six products across identity, education, manufacturing, retail and real estate.</li>
+        <li>Implemented security features — JWT authentication, OTP login, rate limiting and input sanitisation against script injection.</li>
+        <li>Designed PostgreSQL schemas and managed migrations with Sequelize and TypeORM.</li>
+        <li>Integrated third-party services including payment gateways, Google and Atom APIs, and Swagger JSON parsing.</li>
+        <li>Managed test cases in TestRail and shipped through Git + Jenkins in Agile sprints tracked in Jira.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="kicker">Projects</div>
+    <h2>Selected work</h2>
+    <div class="filters" id="filters">
+      <button class="on" data-f="all">All</button>
+      <button data-f="angular">Angular</button>
+      <button data-f="node">Node.js</button>
+      <button data-f="go">Golang</button>
+      <button data-f="mobile">Mobile</button>
+    </div>
+    <div class="grid">
+      <article class="proj reveal" data-t="angular go">
+        <div class="ic">🛡️</div>
+        <div class="type">Cloud · Security</div>
+        <h3>Identity Flows</h3>
+        <p>A cloud-based workflow automation tool for identity and security use cases.</p>
+        <ul>
+          <li>Architected the UI and built validated REST APIs in Go</li>
+          <li>JWT auth, script-injection prevention and rate limiting</li>
+          <li>Integrated Swagger JSON parsing for API definitions</li>
+        </ul>
+        <div class="tags"><span class="tag">Angular 13</span><span class="tag">Golang</span><span class="tag">Swagger</span><span class="tag">TestRail</span></div>
+      </article>
+      <article class="proj reveal" data-t="angular node mobile">
+        <div class="ic">🏫</div>
+        <div class="type">Web + Mobile · Education</div>
+        <h3>School Management</h3>
+        <p>Manages registrations, admissions, attendance and fee payments for schools.</p>
+        <ul>
+          <li>Responsive UI with Angular 13, Nebular and SASS</li>
+          <li>Node.js backend with sessions and real-time operations</li>
+          <li>PostgreSQL schema via Sequelize/TypeORM; payment gateway; OTP + JWT</li>
+        </ul>
+        <div class="tags"><span class="tag">Angular 13</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span><span class="tag">TypeORM</span></div>
+      </article>
+      <article class="proj reveal" data-t="node">
+        <div class="ic">👕</div>
+        <div class="type">Web · Manufacturing</div>
+        <h3>Clothes Management System</h3>
+        <p>Full lifecycle tracking for purchase, production, inventory and sales.</p>
+        <ul>
+          <li>Modules for purchase orders, inventory, production estimates and sales</li>
+          <li>Returns management and reconciliation</li>
+          <li>JWT access control; JOI-validated APIs</li>
+        </ul>
+        <div class="tags"><span class="tag">Node.js</span><span class="tag">PostgreSQL</span><span class="tag">SASS</span><span class="tag">JOI</span></div>
+      </article>
+      <article class="proj reveal" data-t="node">
+        <div class="ic">🏡</div>
+        <div class="type">Web · Real estate</div>
+        <h3>Homeowner Alliance</h3>
+        <p>A platform for property seekers and homeowners' associations, with property search and services.</p>
+        <ul>
+          <li>Web portal with Svelte and Express</li>
+          <li>Reusable components and custom Tailwind theme</li>
+          <li>Google & Atom API integration; RESTful endpoints</li>
+        </ul>
+        <div class="tags"><span class="tag">Svelte</span><span class="tag">Express</span><span class="tag">Tailwind</span><span class="tag">REST</span></div>
+      </article>
+      <article class="proj reveal" data-t="mobile">
+        <div class="ic">🏭</div>
+        <div class="type">Mobile · Production</div>
+        <h3>Jumbo Production</h3>
+        <p>A mobile app for a sweet production unit: worker performance, waste, stock and raw-material conversion, with reports.</p>
+        <ul>
+          <li>Built the complete UI and connected all APIs</li>
+          <li>Dashboards and entry modules for shifts, waste and stock</li>
+        </ul>
+        <div class="tags"><span class="tag">Ionic 5</span><span class="tag">Capacitor</span><span class="tag">Angular</span></div>
+      </article>
+      <article class="proj reveal" data-t="node">
+        <div class="ic">📚</div>
+        <div class="type">Web · EdTech</div>
+        <h3>Course Management System</h3>
+        <p>Admins create courses, teachers assign them, students track progress and parents monitor performance.</p>
+        <ul>
+          <li>React student portal with OTP login and progress tracking</li>
+          <li>Admin APIs for lessons, attendance and attachments</li>
+        </ul>
+        <div class="tags"><span class="tag">React</span><span class="tag">REST APIs</span><span class="tag">Payments</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="kicker">Education</div>
+    <h2>Background</h2>
+    <div class="edu">
+      <div class="card reveal">
+        <h3>🎓 B.E. Electrical and Electronics Engineering</h3>
+        <p>S.V.C College of Engineering, Puliyangudi</p>
+        <p class="mono" style="margin-top:8px">Jun 2016 – Apr 2019</p>
+      </div>
+      <div class="card reveal">
+        <h3>🗣 Languages</h3>
+        <p>English — Fluent</p>
+        <p>Tamil — Native</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="kicker">Contact</div>
+    <h2>Let's work together</h2>
+    <p class="lead">I'm available to join immediately for full-stack or Angular roles in Chennai, Coimbatore, Bengaluru, Madurai, or remote.</p>
+    <div class="cgrid">
+      <a class="cc reveal" href="mailto:dharicanwerks@gmail.com"><div class="ic">✉️</div><b>Email</b><span>dharicanwerks@gmail.com</span></a>
+      <a class="cc reveal" href="https://www.linkedin.com/in/dharicanwerks" target="_blank" rel="noopener"><div class="ic">💼</div><b>LinkedIn</b><span>in/dharicanwerks</span></a>
+      <a class="cc reveal" href="tel:+918608291743"><div class="ic">📞</div><b>Phone</b><span>+91 86082 91743</span></a>
+      <a class="cc reveal" href="Dharic_Anwer_Resume.pdf" download><div class="ic">📄</div><b>Resume</b><span>Download PDF</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Dharic Anwer K S · Built with HTML, CSS & JavaScript</footer>
+
+<script>
+  // theme
+  const root=document.documentElement, tbtn=document.getElementById('theme');
+  const setTheme=t=>{root.dataset.theme=t;tbtn.textContent=t==='light'?'🌙':'☀️';localStorage.setItem('theme',t)};
+  setTheme(localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
+  tbtn.onclick=()=>setTheme(root.dataset.theme==='light'?'dark':'light');
+
+  // mobile menu
+  const links=document.getElementById('links');
+  document.getElementById('burger').onclick=()=>links.classList.toggle('open');
+  links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+
+  // rotating stack word
+  const words=['Angular','Node.js','Golang','PostgreSQL','TypeScript'];let wi=0;const typed=document.getElementById('typed');
+  setInterval(()=>{wi=(wi+1)%words.length;typed.style.opacity=0;setTimeout(()=>{typed.textContent=words[wi];typed.style.opacity=1},250)},2200);
+  typed.style.transition='opacity .25s';
+
+  // reveal on scroll + skill bars
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // project filters
+  document.getElementById('filters').onclick=e=>{
+    const b=e.target.closest('button');if(!b)return;
+    document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+    const f=b.dataset.f;
+    document.querySelectorAll('.proj').forEach(p=>p.classList.toggle('hide',f!=='all'&&!p.dataset.t.split(' ').includes(f)));
+  };
+  document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
