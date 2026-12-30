@@ -107,6 +107,14 @@
   .proj li{margin-bottom:5px}
   .proj .tags{margin-top:auto}
   .proj.hide{display:none}
+  .proj.featured{grid-column:1/-1;border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 9%,var(--card)),var(--card))}
+  .proj.featured .cols{display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
+  .proj.featured ul{margin-bottom:0}
+  .ribbon{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--accent);padding:4px 10px;border-radius:99px;margin-bottom:12px}
+  .links-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .links-row .btn{padding:10px 16px;font-size:.88rem}
+  .note{font-size:.8rem;color:var(--muted);margin-top:10px}
+  @media (max-width:860px){.proj.featured .cols{grid-template-columns:1fr}}
 
   /* education */
   .edu{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -167,7 +175,7 @@
     </div>
     <div class="stats">
       <div class="stat reveal"><b>5+</b><span>Years of experience</span></div>
-      <div class="stat reveal"><b>6</b><span>Production projects</span></div>
+      <div class="stat reveal"><b>7</b><span>Projects, 1 live demo</span></div>
       <div class="stat reveal"><b>Node + Go</b><span>Backend languages</span></div>
       <div class="stat reveal"><b>Web + Mobile</b><span>Angular, Svelte, React, Ionic</span></div>
     </div>
@@ -264,6 +272,30 @@
       <button data-f="mobile">Mobile</button>
     </div>
     <div class="grid">
+      <article class="proj featured reveal" data-t="angular node">
+        <span class="ribbon">Live project</span>
+        <div class="cols">
+          <div>
+            <div class="type">Full stack · Inventory &amp; orders</div>
+            <h3>StockFlow</h3>
+            <p>An inventory and order management app for a small distributor: products, suppliers, customers, purchase and sales orders, stock history and a live sales dashboard, with Admin and Staff roles.</p>
+            <div class="tags"><span class="tag">Angular 21</span><span class="tag">Signals</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span><span class="tag">JWT</span><span class="tag">Joi</span></div>
+            <div class="links-row">
+              <a class="btn primary" href="https://dharicanwerks.github.io/stockflow/" target="_blank" rel="noopener">▶ Live demo</a>
+              <a class="btn ghost" href="https://github.com/dharicanwerks/stockflow" target="_blank" rel="noopener">&lt;/&gt; Code</a>
+            </div>
+            <p class="note">Click Admin or Staff on the login page. The free server may take up to a minute to wake up.</p>
+          </div>
+          <ul>
+            <li>Stock changes only through orders or audited adjustments; a single atomic SQL update prevents overselling, even when two orders ship at the same moment</li>
+            <li>Every stock change recorded in a movement ledger, inside PostgreSQL transactions</li>
+            <li>Dashboard with revenue, stock value, low-stock alerts and a hand-built SVG sales chart</li>
+            <li>Role-based access, bcrypt passwords, JWT, request validation and rate limiting</li>
+            <li>Angular standalone components with signals, lazy-loaded routes, reactive forms with dynamic order lines</li>
+            <li>Hosted on GitHub Pages, Render and Neon</li>
+          </ul>
+        </div>
+      </article>
       <article class="proj reveal" data-t="angular go">
         <div class="ic">🛡️</div>
         <div class="type">Cloud · Security</div>
